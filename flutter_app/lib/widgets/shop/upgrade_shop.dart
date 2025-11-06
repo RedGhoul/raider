@@ -39,9 +39,7 @@ class UpgradeShop extends ConsumerWidget {
           canAfford: character.upgradePoints >= 1,
           onPurchase: () {
             controller.character.spendUpgradePoints(1);
-            controller.character.copyWith(
-              maxHealth: character.maxHealth + 10,
-            );
+            controller.character.increaseMaxHealth(10);
           },
         ),
         const SizedBox(height: 12),
@@ -51,7 +49,7 @@ class UpgradeShop extends ConsumerWidget {
           canAfford: character.upgradePoints >= 1,
           onPurchase: () {
             controller.character.spendUpgradePoints(1);
-            controller.character.improveAttribute(AttributeType.damage, 2);
+            controller.character.increaseDamage(2);
           },
         ),
         const SizedBox(height: 12),
@@ -61,9 +59,7 @@ class UpgradeShop extends ConsumerWidget {
           canAfford: character.upgradePoints >= 1,
           onPurchase: () {
             controller.character.spendUpgradePoints(1);
-            controller.character.copyWith(
-              maxArmor: character.maxArmor + 5,
-            );
+            controller.character.increaseMaxArmor(5);
           },
         ),
       ],

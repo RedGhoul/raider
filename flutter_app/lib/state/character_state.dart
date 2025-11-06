@@ -218,6 +218,27 @@ class CharacterNotifier extends StateNotifier<CharacterState> {
     state = state.copyWith(attributes: attributes);
   }
 
+  void increaseMaxHealth(int amount) {
+    state = state.copyWith(maxHealth: state.maxHealth + amount);
+  }
+
+  void increaseMaxArmor(int amount) {
+    state = state.copyWith(maxArmor: state.maxArmor + amount);
+  }
+
+  void increaseDamage(int amount) {
+    state = state.copyWith(damage: state.damage + amount);
+  }
+
+  void levelUp() {
+    // Consume experience for level-up
+    final expNeeded = state.getExperienceForNextLevel();
+    state = state.copyWith(
+      level: state.level + 1,
+      experience: (state.experience - expNeeded).clamp(0, 999999),
+    );
+  }
+
   void equipItem(Item item) {
     final equipment = Map<ItemType, Item?>.from(state.equipment);
     equipment[item.type] = item;

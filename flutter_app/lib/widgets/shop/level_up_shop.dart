@@ -39,9 +39,7 @@ class LevelUpShop extends ConsumerWidget {
                 currentValue: character.getTotalAttribute(type),
                 onSelect: () {
                   controller.character.improveAttribute(type, 1);
-                  controller.character.gainExperience(
-                    -(character.getExperienceForNextLevel()),
-                  );
+                  controller.character.levelUp();
                   controller.game.closeShop();
                 },
               ),
